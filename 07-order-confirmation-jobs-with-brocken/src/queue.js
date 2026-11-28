@@ -1,7 +1,7 @@
 import { Queue } from 'bullmq';
 
 
-const connection = {
+export const connection = {
     host: 'localhost',
     port: 6379,
 };
@@ -9,9 +9,4 @@ const connection = {
 // here you can create bunch of quesues for your jobs
 
 
-const emailQueue = new Queue('email', { connection });
-
-module.exports = {
-    emailQueue,
-    connection,
-};
+export const emailQueue = new Queue('email', { connection });
