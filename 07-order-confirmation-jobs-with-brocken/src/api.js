@@ -15,6 +15,10 @@ app.post("/send-email", async (req, res) => {
         },
         { // third argument attempts
             attempts: 3,
+            backoff: {
+                type: "exponential",
+                delay: 1000, // 1 seconds
+            },
         }
     );
     res.json({ message: "Email job added to the queue", job });
